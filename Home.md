@@ -1,5 +1,5 @@
 # tse-awesome-tool
-Welcome to the awesome-tool wiki! This guide will show how to onboard new TSE Repositories with our monday.com tool.
+Welcome to the awesome-tool wiki! This guide will show how to onboard new TSE Repositories with our monday.com tool. Awesome-Tool Documentation can also be found in [this Google Doc (need to be in TSE Organization to view)](https://docs.google.com/document/d/1lSyTZfiaSHcEM83XDZkmkSzqtazY1lXz2IFBMKaQ8EY/edit?usp=sharing).
 
 # HOWTO
 
@@ -62,20 +62,42 @@ Upload a screenshot, if possible. Otherwise, please provide instructions on how 
 There are a few protection rules to set up on each team’s repository. 
 
 Steps:
-1. Create a PR with literally anything on your desired repository. 
-2. example: “Update README”
-3. We need this so that Branch Protection picks up the status check for the repository.
-4. Navigate to Settings -> Branches.
-5. To the right of Branch protection rules, click the “Add rule” button.
-6. We are only interested in protecting the main/master branch.
-7. Set the branch name pattern to main or master, whichever one is the default branch.
-8. Select “Require pull request reviews before merging” to checked. 
-9. Set “Required approving reviews” to 2. We will require the PM and another team member to approve PRs.
-10. Select “Require review from Code Owners” to checked.
-11. Select “Require status checks to pass before merging” to checked.
-12. Select “Require branches to be up to date before merging” to checked.
-13. Select the “Awesome Tool” as a required status check.
-14. Select “Include administrators” to checked.
-15. At the end, your Branch protection rule should look like this (tests is not required, that is CICD from Github Actions set up for the awesome-tool repo):
+1. Create a PR with literally anything on your desired repository. Example: “Update README”. We need this so that Branch Protection picks up the status check for the repository.
+2. Navigate to Settings -> Branches.
+3. To the right of Branch protection rules, click the “Add rule” button.
+4. We are only interested in protecting the main/master branch.
+5. Set the branch name pattern to main or master, whichever one is the default branch.
+6. Select “Require pull request reviews before merging” to checked. 
+7. Set “Required approving reviews” to 2. We will require the PM and another team member to approve PRs.
+8. Select “Require review from Code Owners” to checked.
+9. Select “Require status checks to pass before merging” to checked.
+10. Select “Require branches to be up to date before merging” to checked.
+11. Select the “Awesome Tool” as a required status check.
+12. Select “Include administrators” to checked.
 
-TODO
+## Slack Integration
+Right now, we only set up a Slack notification if something enters Code Review.
+
+Steps:
+1. Go to the team’s monday.com board.
+2. Click the “Integrate” Button.
+3. Go to the Integrations Center and select Slack.
+4. Add the “When a status changes to something, notify in channel” integration.
+5. Fill out the integration. 
+6. For the Column, select “Status”. 
+7. For the Status, select “Code Review”. 
+8. For channel, select the corresponding team Slack channel. 
+9. For notify, find out the PM’s Slack ID. To find that, click on the the PM’s name in Slack, click “View full profile”, click “More”, then click “Copy member ID”. Then, fill out the the notify section with the following lines and replace the PMID with the Slack ID you just found, and update the GitHub url to the correct link:
+```
+Hey <!channel>! {item.person} has put out a PR. <@PMID> and another team member needs to review this! Please visit https://github.com/TritonSE/team-repo/pulls to see the pull request. Thanks!
+```
+10. Click “Add To Board”.
+
+## Developer Pull Requests
+All you need to do now is to tell Developers to name their branches in the appropriate convention: <feature/staging/hotfix/...>/[username]/[Monday Item ID]-[3-4 word description separated by dashes]
+
+To find Monday Item ID:
+1. go to your monday board.
+2. Look at the Item ID column.
+3. Click on the grid containing the ID. it will automatically copy to your clipboard!
+
